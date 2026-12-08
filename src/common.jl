@@ -319,7 +319,7 @@ function _read_shd(filename; xrev=false, zrev=false)
       seek(io, recnum * 4r)
       temp = Array{ComplexF32}(undef, nrr)
       read!(io, temp)
-      pressure[:,ird+1] .= -temp    # negative because Bellhop seems to have a 180° phase inversion
+      pressure[:,ird+1] .= -temp    # Bellhop and Kraken write the negative of the pressure
     end
     xrev && (pressure = reverse(pressure; dims=1))
     zrev || (pressure = reverse(pressure; dims=2))

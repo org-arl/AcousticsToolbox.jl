@@ -73,7 +73,8 @@ function UnderwaterAcoustics.acoustic_field(pm::Orca, tx1::AbstractAcousticSourc
     end
     x
   end
-  fld .* db2amp(spl(tx1))
+  # ORCA uses the time dependence exp(-iωt), whereas we use exp(+iωt)
+  conj.(fld) .* db2amp(spl(tx1))
 end
 
 function UnderwaterAcoustics.acoustic_field(pm::Orca, tx1::AbstractAcousticSource, rx1::AbstractAcousticReceiver)
@@ -82,7 +83,8 @@ function UnderwaterAcoustics.acoustic_field(pm::Orca, tx1::AbstractAcousticSourc
     _orca(dirname, pm.debug)
     _read_modes_tlc(dirname).fld
   end
-  fld[2] .* db2amp(spl(tx1))
+  # ORCA uses the time dependence exp(-iωt), whereas we use exp(+iωt)
+  conj(fld[2]) * db2amp(spl(tx1))
 end
 
 ### helper functions
