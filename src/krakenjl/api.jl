@@ -276,9 +276,8 @@ function UnderwaterAcoustics.acoustic_field(pm::KrakenJL,
     P = evaluate_field(res.k[1:M], phiS, phiR, rxr;
                        incoherent=(mode === :incoherent), threads=pm.threads)
 
-    # match the wrapper output: SHD files negate the pressure (_read_shd) and
-    # Kraken uses the cis(-kᵣR) convention, hence the conjugation
-    fld = conj.(-permutedims(P) .* db2amp(spl(tx1)))    # (nr, nz)
+    # negated to match the Kraken wrapper, which negates the pressure in _read_shd
+    fld = -permutedims(P) .* db2amp(spl(tx1))    # (nr, nz)
     xrev && (fld = reverse(fld; dims=1))
     zrev && (fld = reverse(fld; dims=2))
     fld
@@ -294,5 +293,5 @@ function UnderwaterAcoustics.acoustic_field(pm::KrakenJL,
     phiR = tabulate_modes(res, [-p.z])[:, 1:M]
     P = evaluate_field(res.k[1:M], phiS, phiR, [float(p.x)];
                        incoherent=(mode === :incoherent), threads=pm.threads)
-    conj(-P[1, 1] * db2amp(spl(tx1)))
+    -P[1, 1] * db2amp(spl(tx1))
 end

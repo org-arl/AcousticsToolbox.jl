@@ -108,8 +108,7 @@ function UnderwaterAcoustics.acoustic_field(pm::Kraken, tx1::AbstractAcousticSou
     _field(dirname, pm.debug)
     _read_shd(joinpath(dirname, "model.shd"); xrev, zrev)
   end
-  # conjugation required because Kraken uses the convention of cis(-kᵣR)
-  conj.(fld .* db2amp(spl(tx1)))
+  fld .* db2amp(spl(tx1))
 end
 
 function UnderwaterAcoustics.acoustic_field(pm::Kraken, tx1::AbstractAcousticSource, rx1::AbstractAcousticReceiver; mode=:coherent)
@@ -127,8 +126,7 @@ function UnderwaterAcoustics.acoustic_field(pm::Kraken, tx1::AbstractAcousticSou
     _field(dirname, pm.debug)
     _read_shd(joinpath(dirname, "model.shd"))[1]
   end
-  # conjugation required because Kraken uses the convention of cis(-kᵣR)
-  conj(fld * db2amp(spl(tx1)))
+  fld * db2amp(spl(tx1))
 end
 
 ### helper functions
